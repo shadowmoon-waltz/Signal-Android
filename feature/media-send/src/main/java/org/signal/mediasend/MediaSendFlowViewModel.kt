@@ -267,6 +267,7 @@ class MediaSendFlowViewModel(
       )
       MediaSendFlowEvent.ToggleViewOnce -> toggleViewOnce()
       MediaSendFlowEvent.ToggleVideoMuted -> toggleVideoMuted()
+      MediaSendFlowEvent.ToggleVideoGif -> toggleVideoGif()
 
       is MediaSendFlowEvent.AddMessageRequested -> onAddMessageRequested(event.startWithEmojiKeyboard)
       is MediaSendFlowEvent.ScheduleSendRequested -> onScheduleSendClick(event.option)
@@ -827,6 +828,29 @@ class MediaSendFlowViewModel(
     }
 
     snapshot.selectedMedia.firstOrNull { it.uri == uri }?.let { preUploadController.cancelUpload(it) }
+  }
+
+  /**
+   * SW: Changes video from send as video to send as gif
+   */
+  private fun toggleVideoGif() {
+    val snapshot = state.value
+    val media = snapshot.focusedMedia ?: return
+    val isVideoGif = media.isVideoGif
+    val uri = media.uri
+    val updatedMedia = media.withVideoGif(!isVideoGif)
+    mutateSelection {
+      createEditorState(updatedMedia)?.let { updated ->
+        val index = snapshot.selectedMedia.indexOfFirst { it === media }
+        if (index != -1) {
+          val newList = snapshot.selectedMedia.toMutableList().apply { this[index] = updatedMedia }
+          updateState { copy(selectedMedia = newList, focusedMedia = updatedMedia, editorStateMap = editorStateMap + (uri to updated)) }
+
+          // SW: is this needed?
+          snapshot.selectedMedia.firstOrNull { it.uri == uri }?.let { preUploadController.cancelUpload(it) }
+        }
+      }
+    }
   }
 
   /**

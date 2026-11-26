@@ -118,6 +118,7 @@ internal class MediaEditViewModel(
       is MediaEditScreenEvents.TrimBarStateChanged -> _state.update { it.copy(videoTrimBar = event.state) }
       is MediaEditScreenEvents.TrimBarPreviewsChanged -> _state.update { it.copy(videoTrimBarPreviews = event.previews) }
       is MediaEditScreenEvents.TrimBarAction -> onTrimBarAction(event.action)
+      MediaEditScreenEvents.ToggleVideoGif -> parentEventEmitter(MediaSendFlowEvent.ToggleVideoGif)
     }
   }
 

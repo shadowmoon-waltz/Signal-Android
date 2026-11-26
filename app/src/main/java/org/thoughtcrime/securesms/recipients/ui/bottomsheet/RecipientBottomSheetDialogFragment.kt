@@ -43,6 +43,7 @@ import org.thoughtcrime.securesms.conversation.v2.data.AvatarDownloadStateCache
 import org.thoughtcrime.securesms.groups.GroupId
 import org.thoughtcrime.securesms.groups.memberlabel.MemberLabelEducationSheet
 import org.thoughtcrime.securesms.groups.memberlabel.MemberLabelPillView
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.nicknames.NicknameActivity
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientExporter
@@ -111,6 +112,7 @@ class RecipientBottomSheetDialogFragment : FixedRoundedCornerBottomSheetDialogFr
 
     val avatar: AvatarView = view.findViewById(R.id.rbs_recipient_avatar)
     val fullName: TextView = view.findViewById(R.id.rbs_full_name)
+    val fullName2: TextView = view.findViewById(R.id.rbs_full_name)
     val memberLabelView: MemberLabelPillView = view.findViewById<MemberLabelPillView>(R.id.rbs_member_label).apply {
       style = MemberLabelPillView.Style(maxLines = Int.MAX_VALUE)
     }
@@ -234,6 +236,18 @@ class RecipientBottomSheetDialogFragment : FixedRoundedCornerBottomSheetDialogFr
         }
       } else {
         fullName.setOnClickListener(null)
+      }
+
+      if (SignalStore.settings.isAlsoShowProfileName) {
+        val name2 = recipient.getDisplayName2(requireContext())
+        if (!name2.isNullOrBlank()) {
+          fullName2.text = name2;
+          fullName2.visible = true
+        } else {
+          fullName2.visible = false;
+        }
+      } else {
+        fullName2.visible = false;
       }
 
       noteToSelfDescription.visible = recipient.isSelf

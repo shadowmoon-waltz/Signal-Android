@@ -794,7 +794,7 @@ private fun ChatDropdownItems(state: MainToolbarState, callback: MainToolbarCall
     )
   }
 
-  DonateDropdownItem(callback, onOptionSelected)
+  //DonateDropdownItem(callback, onOptionSelected)
 
   DropdownMenus.Item(
     leadingIconResId = CoreUiR.drawable.symbol_settings_android_24,

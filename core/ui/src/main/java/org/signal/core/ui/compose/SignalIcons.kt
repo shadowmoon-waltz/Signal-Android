@@ -96,6 +96,7 @@ enum class SignalIcons(private val icon: SignalIcon) : SignalIcon by icon {
   Folder(icon(R.drawable.symbol_folder_24)),
   FolderDisplay(icon(R.drawable.symbol_folder_display_48)),
   Forward(icon(R.drawable.symbol_forward_24)),
+  Gif(icon(R.drawable.symbol_gif_24)), // SW : add for toggle video gif button
   Group(icon(R.drawable.symbol_group_24)),
   Heart(icon(R.drawable.symbol_heart_24)),
   Help(icon(R.drawable.symbol_help_24)),

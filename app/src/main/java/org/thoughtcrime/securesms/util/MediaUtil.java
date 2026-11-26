@@ -613,4 +613,15 @@ public class MediaUtil {
     VIEW_ONCE,
     DOCUMENT
   }
+
+  public static @NonNull String getContentTypeStringWithGif(@NonNull Attachment attachment, @NonNull String defaultValue) {
+    String contentType = attachment.contentType.trim();
+    if (contentType.isEmpty()) {
+      contentType = defaultValue;
+    }
+    if (isVideoType(attachment.contentType) && attachment.videoGif) {
+      contentType += " (gif)";
+    }
+    return contentType;
+  }
 }

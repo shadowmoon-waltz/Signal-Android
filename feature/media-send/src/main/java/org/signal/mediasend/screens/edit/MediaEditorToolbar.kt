@@ -110,6 +110,15 @@ internal fun MediaEditorToolbarSharedButtons(
   onEvent: (MediaEditScreenEvents) -> Unit,
   enabled: Boolean = true
 ) {
+  // SW: no testtag modifier
+  if (isToggleVideoGifVisible(editorState)) {
+    MediaEditorToolbarButton(
+      imageVector = SignalIcons.Gif.imageVector,
+      onClick = { onEvent(MediaEditScreenEvents.ToggleVideoGif) },
+      enabled = enabled
+    )
+  }
+
   if (isQualityVisible(state, editorState)) {
     var isSelectingQuality by rememberSaveable { mutableStateOf(false) }
 
@@ -161,6 +170,10 @@ internal fun MediaEditorToolbarSharedButtons(
   }
 }
 
+private fun isToggleVideoGifVisible(editorState: EditorState): Boolean {
+  return editorState is EditorState.VideoTrim || editorState is EditorState.VideoGif
+}
+
 /**
  * Gifs are exempt along with documents: an image/gif is never re-encoded on send, and the mp4s we treat as gifs are
  * already sized by whoever handed them to us, so a quality choice there is a control that does nothing.
@@ -193,5 +206,5 @@ internal fun isAddMediaVisible(state: MediaEditState, editorState: EditorState?)
  * toolbar rather than leave an empty one behind.
  */
 internal fun hasSharedToolbarButtons(state: MediaEditState, editorState: EditorState): Boolean {
-  return isQualityVisible(state, editorState) || isMuteVisible(state, editorState) || isSaveVisible(editorState) || isAddMediaVisible(state, editorState)
+  return isToggleVideoGifVisible(editorState) || isQualityVisible(state, editorState) || isMuteVisible(state, editorState) || isSaveVisible(editorState) || isAddMediaVisible(state, editorState)
 }
