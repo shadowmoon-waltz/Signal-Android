@@ -31,6 +31,7 @@ import org.thoughtcrime.securesms.components.settings.app.backups.registerBackup
 import org.thoughtcrime.securesms.components.settings.app.changenumber.registerChangeNumberRoutes
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.registerChatFoldersRoutes
 import org.thoughtcrime.securesms.components.settings.app.chats.registerChatsRoutes
+import org.thoughtcrime.securesms.components.settings.app.fork.registerForkRoutes
 import org.thoughtcrime.securesms.components.settings.app.help.registerHelpRoutes
 import org.thoughtcrime.securesms.components.settings.app.internal.registerInternalRoutes
 import org.thoughtcrime.securesms.components.settings.app.invite.registerInviteRoutes
@@ -49,6 +50,7 @@ import org.thoughtcrime.securesms.linkdevice.registerLinkDeviceRoutes
 import org.thoughtcrime.securesms.logsubmit.SubmitDebugLogActivity
 import org.thoughtcrime.securesms.main.EmptyDetailScreen
 import org.thoughtcrime.securesms.payments.preferences.PaymentsActivity
+import org.thoughtcrime.securesms.preferences.SetIdentityKeysActivity
 import org.thoughtcrime.securesms.profiles.manage.editprofile.registerEditProfileScreens
 import org.thoughtcrime.securesms.stories.settings.registerStoriesRoutes
 import org.thoughtcrime.securesms.util.DynamicNoActionBarTheme
@@ -118,6 +120,7 @@ class AppSettingsNavigationActivity : PassphraseRequiredActivity(), GooglePayCom
               registerLinkDeviceRoutes(router::onEvent)
               registerChangeNumberRoutes()
               registerStoriesRoutes()
+              registerForkRoutes(router::onEvent)
             }
           )
         }
@@ -135,6 +138,7 @@ class AppSettingsNavigationActivity : PassphraseRequiredActivity(), GooglePayCom
       AppSettingsRoute.PrivacyRoute.BlockedUsers -> Intent(this, BlockedUsersActivity::class.java)
       AppSettingsRoute.AccountRoute.OldDeviceTransfer -> Intent(this, OldDeviceTransferActivity::class.java)
       AppSettingsRoute.HelpRoute.DebugLog -> Intent(this, SubmitDebugLogActivity::class.java)
+      AppSettingsRoute.SetIdentityKeysRoute -> Intent(this, SetIdentityKeysActivity::class.java)
       else -> return false
     }
 

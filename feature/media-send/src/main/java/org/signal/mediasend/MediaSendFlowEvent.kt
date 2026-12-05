@@ -52,6 +52,7 @@ internal sealed interface MediaSendFlowEvent {
   data class VideoTrimChanged(val uri: Uri, val videoTrimData: VideoTrimData, val editingComplete: Boolean) : MediaSendFlowEvent
   data object ToggleViewOnce : MediaSendFlowEvent
   data object ToggleVideoMuted : MediaSendFlowEvent
+  data object ToggleVideoGif : MediaSendFlowEvent
 
   //endregion
 

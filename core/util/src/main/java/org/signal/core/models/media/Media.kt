@@ -36,4 +36,6 @@ data class Media(
   }
 
   fun withMimeType(newMimeType: String) = copy(contentType = newMimeType)
+
+  fun withVideoGif(newVideoGif: Boolean) = copy(isVideoGif = newVideoGif)
 }

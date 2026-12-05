@@ -39,6 +39,7 @@ sealed interface MediaEditScreenEvents {
   data class ToggleBlurFaces(val enabled: Boolean) : MediaEditScreenEvents
   data object SaveMedia : MediaEditScreenEvents
   data object ToggleVideoMuted : MediaEditScreenEvents
+  data object ToggleVideoGif : MediaEditScreenEvents
 
   /** Something for the video trim bar, from the bar itself or from the player feeding it. */
   data class TrimBarEvent(val event: VideoTrimBarEvents) : MediaEditScreenEvents
